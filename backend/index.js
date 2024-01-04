@@ -7,13 +7,14 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Import Routers
-
+const userRouter = require("./routes/users")
 const rolesRouter = require("./routes/roles");
 
 app.use(cors());
 app.use(express.json());
 
 //Routes Middleware
+app.use("/users", userRouter)
 app.use("/roles", rolesRouter);
 
 // Handles any other endpoints [unassigned - endpoints]
