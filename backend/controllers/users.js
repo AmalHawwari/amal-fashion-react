@@ -1,40 +1,55 @@
 const userModel = require("../models/users");
+const cartModel = require("../models/carts");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
-// this function crate a new user
-const register = (req, res) => {
+
+// Function to register a new user
+const register = async (req, res) => {
   const { firstName, lastName, age, email, password } = req.body;
-  const user = new userModel({
-    firstName,
-    lastName,
-    age,
-    email,
-    password,
-    role: "6596f1378cb980fcfbf7bf9f",
-  });
-  // save the user to database
-  user
-    .save()
-    .then((result) => {
-      res.status(201).json({
-        success: true,
-        message: `Account Created Successfully`,
-        user: result,
-      });
-    })
-    .catch((err) => {
-      if (err.keyPattern) {
-        return res.status(409).json({
-          success: false,
-          message: "The email already exists",
-        });
-      }
-      res.status(500).json({
-        success: false,
-        message: "Server Error",
-        err: err.message,
-      });
+
+  try {
+    // Create a new user
+    const user = new userModel({
+      firstName,
+      lastName,
+      age,
+      email,
+      password,
+      role: "6596f1378cb980fcfbf7bf9f",
     });
+
+    // Save the user to the database
+    const savedUser = await user.save();
+
+    // Create an empty cart for the user
+    const userCart = new cartModel({
+      user: savedUser._id,
+      products: [],
+    });
+
+    // Save the empty cart to the database
+    await userCart.save();
+
+    // Respond with success message and user details
+    res.status(201).json({
+      success: true,
+      message: `Account Created Successfully`,
+      user: savedUser,
+    });
+  } catch (err) {
+    // Handle errors during user creation or cart creation
+    if (err.keyPattern) {
+      return res.status(409).json({
+        success: false,
+        message: "The email already exists",
+      });
+    }
+    res.status(500).json({
+      success: false,
+      message: "Server Error",
+      err: err.message,
+    });
+  }
 };
 
 // this function checks user login credentials
@@ -75,10 +90,10 @@ const login = (req, res) => {
         // create Token
         const token = jwt.sign(paylod, process.env.SECRET, options);
         res.status(200).json({
-            success: true,
-            message: `Valid login credentials`,
-            token: token
-        })
+          success: true,
+          message: `Valid login credentials`,
+          token: token,
+        });
         console.log(token);
       } catch (error) {
         throw new Error(error.message);

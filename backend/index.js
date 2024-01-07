@@ -10,6 +10,7 @@ const PORT = process.env.PORT || 5000;
 const userRouter = require("./routes/users")
 const rolesRouter = require("./routes/roles");
 const productRouter = require("./routes/products");
+const cartRouter = require("./routes/carts");
 
 app.use(cors());
 app.use(express.json());
@@ -18,6 +19,7 @@ app.use(express.json());
 app.use("/users", userRouter)
 app.use("/roles", rolesRouter);
 app.use("/products", productRouter);
+app.use("/carts", cartRouter);
 
 // Handles any other endpoints [unassigned - endpoints]
 app.use("*", (req, res) => res.status(404).json("NO content at this path"));
