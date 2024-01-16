@@ -2,6 +2,9 @@ import React, { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { userContext } from "../../App";
 import Login from "../Login";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faDoorOpen } from "@fortawesome/free-solid-svg-icons"; // Change to the appropriate logout icon
+
 import {
   MDBContainer,
   MDBNavbar,
@@ -24,21 +27,34 @@ import "./style.css";
 export default function Header() {
   const [openBasic, setOpenBasic] = useState(false);
   const navigate = useNavigate();
-  const {setName} = useContext(userContext)
+  // const [isLoggedIn, setIsLoggedIn] = useState(localStorage.getItem("isLoggedIn"));
+
+  const { setName } = useContext(userContext);
+  const logOut = () =>{
+    localStorage.removeItem("token");
+    localStorage.removeItem("isLoggedIn");
+    navigate("/login")
+    // setIsLoggedIn(false);
+  }
 
   return (
     <MDBNavbar expand="lg" light bgColor="light navColor">
       <MDBContainer fluid>
-        <MDBNavbarBrand  onClick={()=>{navigate("/")}}>
-          
-          
-          
-          
-          <img src={"https://res.cloudinary.com/dhgpwshhe/image/upload/v1705318260/Amal_s_Fashion_logo_zizhrt.png"} height={"43"} width={"55"}alt="Logo" role="button"/>
-
-          
-          
-          </MDBNavbarBrand>
+        <MDBNavbarBrand
+          onClick={() => {
+            navigate("/");
+          }}
+        >
+          <img
+            src={
+              "https://res.cloudinary.com/dhgpwshhe/image/upload/v1705318260/Amal_s_Fashion_logo_zizhrt.png"
+            }
+            height={"43"}
+            width={"55"}
+            alt="Logo"
+            role="button"
+          />
+        </MDBNavbarBrand>
 
         <MDBNavbarToggler
           aria-controls="navbarSupportedContent"
@@ -52,12 +68,18 @@ export default function Header() {
         <MDBCollapse navbar open={openBasic}>
           <MDBNavbarNav className="mr-auto mb-2 mb-lg-0 gap-5">
             <MDBNavbarItem>
-              <MDBNavbarLink active aria-current="page" href="http://localhost:3000/Women's%20Clothing">
-              Women's Clothes
+              <MDBNavbarLink
+                active
+                aria-current="page"
+                href="http://localhost:3000/Women's%20Clothing"
+              >
+                Women's Clothes
               </MDBNavbarLink>
             </MDBNavbarItem>
             <MDBNavbarItem>
-              <MDBNavbarLink href="http://localhost:3000/Accessories">Accessories</MDBNavbarLink>
+              <MDBNavbarLink href="http://localhost:3000/Accessories">
+                Accessories
+              </MDBNavbarLink>
             </MDBNavbarItem>
 
             <MDBNavbarItem>
@@ -80,17 +102,43 @@ export default function Header() {
               className="form-control"
               placeholder="Search"
               aria-label="Search"
-              onChange={(e)=>{
-                localStorage.setItem("name", e.target.value)
-                setName(e.target.value)
+              onChange={(e) => {
+                localStorage.setItem("name", e.target.value);
+                setName(e.target.value);
               }}
             />
-            <MDBBtn color="dark" onClick={()=>{
-              navigate("/products/search")
-            }}>Search</MDBBtn>
-            <MDBIcon fas icon="user" className="mx-3 h3" role="button" onClick={()=>navigate("/login")} />
-            <MDBIcon fas icon="heart" className="mx-3 h3" />
-            <MDBIcon fas icon="shopping-cart" className="mx-3 h3" role="button" onClick={()=>navigate("/cart")}/>
+            <MDBBtn
+              color="dark"
+              onClick={() => {
+                navigate("/products/search");
+              }}
+            >
+              Search
+            </MDBBtn>
+            
+            {localStorage.getItem("isLoggedIn") ? (
+              <FontAwesomeIcon icon={faDoorOpen} className="mx-3 h3" title="Logout" onClick={()=>{
+                logOut();
+              }}/>
+            ) : (
+              <MDBIcon
+                fas
+                icon="user"
+                className="mx-3 h3"
+                role="button"
+                title="Login"
+                onClick={() => navigate("/login")}
+              />
+            )}
+            <MDBIcon fas icon="heart" className="mx-3 h3" title="Favorite"/>
+            <MDBIcon
+              fas
+              icon="shopping-cart"
+              className="mx-3 h3"
+              role="button"
+              title="Cart"
+              onClick={() => navigate("/cart")}
+            />
           </form>
         </MDBCollapse>
       </MDBContainer>

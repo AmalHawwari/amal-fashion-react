@@ -84,7 +84,7 @@ const login = (req, res) => {
           role: result.role,
         };
         const options = {
-          expiresIn: "1h",
+          expiresIn: "36500d", 
         };
         // create Token
         const token = jwt.sign(paylod, process.env.SECRET, options);

@@ -1,4 +1,5 @@
 import React, { useContext, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./style.css";
 import axios from "axios";
 import {
@@ -20,6 +21,7 @@ function Login() {
   const { setToken, isLoggedIn, setIsLoggedIn } = useContext(userContext);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate()
   // function to handle login click
   const handleLoginClick = () => {
     axios
@@ -29,8 +31,9 @@ function Login() {
         const token = response.data.token;
         setToken(token);
         localStorage.setItem("token", token);
-        setIsLoggedIn(true);
         localStorage.setItem("isLoggedIn", true);
+        // setIsLoggedIn(true);
+        navigate("/cart")
       })
       .catch((err) => {
         console.log(err);

@@ -18,9 +18,8 @@ export const userContext = createContext();
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem("token"));
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    localStorage.getItem("isLoggedIn")
-  );
+  // const [isLoggedIn, setIsLoggedIn] = useState(localStorage.getItem("isLoggedIn")
+ 
   const [products, setProducts] = useState([])
   const [currentProduct, setCurrentProduct] = useState(null)
   const [category, setCategory] = useState("")
@@ -28,7 +27,7 @@ function App() {
   return (
     <div className="App">
       <userContext.Provider
-        value={{ token, setToken, isLoggedIn, setIsLoggedIn, products, setProducts, currentProduct, setCurrentProduct, category, setCategory, name, setName}}
+        value={{ token, setToken, products, setProducts, currentProduct, setCurrentProduct, category, setCategory, name, setName}}
       >
         <Routes>
           <Route path="/register" element={<Register />} />
