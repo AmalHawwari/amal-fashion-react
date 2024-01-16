@@ -40,7 +40,7 @@ const getProducts = (req, res) => {
       console.log("result---------", result);
       res.status(200).json({
         success: true,
-        message: "Products retrieved successfully1",
+        message: "Products retrieved successfully",
         products: result,
       });
     })
@@ -84,7 +84,7 @@ const getProductsbyCategory = (req, res) => {
     .then((result) => {
       res.status(200).json({
         success: true,
-        message: `products retrieved successfully2`,
+        message: `products retrieved successfully`,
         products: result,
       });
     })
@@ -100,9 +100,7 @@ const getProductsbyCategory = (req, res) => {
 // this function to search on items using regex
 const searchItems = (req, res) => {
   const { name } = req.params
-  console.log("input======", name);
   const regexPattern = new RegExp(name, "i");
-  // console.log("regex pattern ", regexPattern);
   productModel
     .find({ name: regexPattern })
     .then((result) => {
@@ -114,7 +112,7 @@ const searchItems = (req, res) => {
       } else {
         res.status(200).json({
           success: true,
-          message: `items found successfully{{{}}}`,
+          message: `items found successfully`,
           items: result,
           // items: name,
         });

@@ -12,6 +12,7 @@ import Home from "./components/Home";
 import { ProductInfo } from "./components/productInfo";
 import Cart from "./components/cart";
 import { Category } from "./components/Category";
+import { Search } from "./components/Search";
 
 export const userContext = createContext();
 
@@ -22,11 +23,12 @@ function App() {
   );
   const [products, setProducts] = useState([])
   const [currentProduct, setCurrentProduct] = useState(null)
-  const [category, setCategory] = useState("books")
+  const [category, setCategory] = useState("")
+  const [name, setName] = useState("")
   return (
     <div className="App">
       <userContext.Provider
-        value={{ token, setToken, isLoggedIn, setIsLoggedIn, products, setProducts, currentProduct, setCurrentProduct, category, setCategory}}
+        value={{ token, setToken, isLoggedIn, setIsLoggedIn, products, setProducts, currentProduct, setCurrentProduct, category, setCategory, name, setName}}
       >
         <Routes>
           <Route path="/register" element={<Register />} />
@@ -37,6 +39,7 @@ function App() {
           <Route path="/cart" element={<Cart/>}/>
           <Route path="*" element={<h1>404 Not Found</h1>}/>
           <Route path= "/:category" element={<Category/>}></Route>
+          <Route path="products/search" element={<Search/>}/>
         </Routes>
       </userContext.Provider>
     </div>

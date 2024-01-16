@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import { userContext } from "../../App";
 import Login from "../Login";
 import {
   MDBContainer,
@@ -23,6 +24,7 @@ import "./style.css";
 export default function Header() {
   const [openBasic, setOpenBasic] = useState(false);
   const navigate = useNavigate();
+  const {setName} = useContext(userContext)
 
   return (
     <MDBNavbar expand="lg" light bgColor="light navColor">
@@ -78,8 +80,13 @@ export default function Header() {
               className="form-control"
               placeholder="Search"
               aria-label="Search"
+              onChange={(e)=>{
+                setName(e.target.value)
+              }}
             />
-            <MDBBtn color="dark">Search</MDBBtn>
+            <MDBBtn color="dark" onClick={()=>{
+              navigate("/products/search")
+            }}>Search</MDBBtn>
             <MDBIcon fas icon="user" className="mx-3 h3" role="button" onClick={()=>navigate("/login")} />
             <MDBIcon fas icon="heart" className="mx-3 h3" />
             <MDBIcon fas icon="shopping-cart" className="mx-3 h3" role="button" onClick={()=>navigate("/cart")}/>
