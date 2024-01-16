@@ -1,18 +1,22 @@
+import Swal from "sweetalert2";
+
 import React, { useContext } from "react";
+import { useNavigate } from "react-router-dom";
 import { userContext } from "../../App";
 import { Container, Row, Col, Button, Image } from "react-bootstrap";
 import axios from "axios";
 import Header from "../Header";
 
 export const ProductInfo = () => {
-  const { currentProduct, token } = useContext(userContext);
+  const { currentProduct, token, isLoggedIn } = useContext(userContext);
+  const navigate = useNavigate();
 
   if (!currentProduct) {
     return <div>No product selected</div>;
   }
 
   const { name, price, description, image, _id } = currentProduct;
-  const product = _id
+  const product = _id;
   return (
     <>
       <Header />
@@ -37,15 +41,29 @@ export const ProductInfo = () => {
                     variant="primary"
                     onClick={() => {
                       console.log("Add to cart clicked", product);
-                      axios.put(
-                        "http://localhost:5000/carts",
-                        { product },
-                        {
-                          headers: {
-                            Authorization: `Bearer ${token}`,
-                          },
-                        }
-                      );
+                      isLoggedIn
+                        ? axios
+                            .put(
+                              "http://localhost:5000/carts",
+                              { product },
+                              {
+                                headers: {
+                                  Authorization: `Bearer ${token}`,
+                                },
+                              }
+                            )
+                            .then((result) => {
+                              // console.log("result", result);
+                              console.log("uuuu", result.data.message);
+                              Swal.fire({
+                                position: "top-end",
+                                icon: "success",
+                                title: result.data.message,
+                                showConfirmButton: false,
+                                timer: 1500,
+                              });
+                            })
+                        : navigate("/login");
                     }}
                   >
                     Add To Cart

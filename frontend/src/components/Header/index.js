@@ -81,6 +81,7 @@ export default function Header() {
               placeholder="Search"
               aria-label="Search"
               onChange={(e)=>{
+                localStorage.setItem("name", e.target.value)
                 setName(e.target.value)
               }}
             />

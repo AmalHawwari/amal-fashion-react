@@ -8,7 +8,7 @@ import { userContext } from "../../App";
 
 
 export const Search = () => {
-const {name} = useContext(userContext)
+const {name, setCurrentProduct} = useContext(userContext)
   const [searchedData, setSearchedData] = useState([]);
   const navigate = useNavigate()
   // Get data for the Searched Item when component mounts.
@@ -33,7 +33,7 @@ const {name} = useContext(userContext)
           </header>
           <div className="row">
             {console.log(searchedData)}
-            {!searchedData ? (
+            {searchedData[0] === null ? (
               <h3 className="">There is no items found</h3>
             ) : (
                 searchedData.map((product) => (

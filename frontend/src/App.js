@@ -24,7 +24,7 @@ function App() {
   const [products, setProducts] = useState([])
   const [currentProduct, setCurrentProduct] = useState(null)
   const [category, setCategory] = useState("")
-  const [name, setName] = useState("")
+  const [name, setName] = useState(localStorage.getItem("name"))
   return (
     <div className="App">
       <userContext.Provider
