@@ -2,8 +2,11 @@ const jwt = require("jsonwebtoken");
 
 // This function checks if the user logged in
 const authentication = (req, res, next) => {
+  
   try {
+    console.log(req.headers.authorization);
     if (!req.headers.authorization) {
+
       return res.status(403).json({
         success: false,
         message: `Forbidden`,
@@ -17,7 +20,9 @@ const authentication = (req, res, next) => {
           message: `the token is invalid or expired, please login`,
         });
       } else {
+        console.log("result:", result);
         req.token = result;
+
         next();
       }
     });

@@ -1,0 +1,91 @@
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Login from "../Login";
+import {
+  MDBContainer,
+  MDBNavbar,
+  MDBNavbarBrand,
+  MDBNavbarToggler,
+  MDBIcon,
+  MDBNavbarNav,
+  MDBNavbarItem,
+  MDBNavbarLink,
+  MDBBtn,
+  MDBDropdown,
+  MDBDropdownToggle,
+  MDBDropdownMenu,
+  MDBDropdownItem,
+  MDBCollapse,
+} from "mdb-react-ui-kit";
+//import style
+import "./style.css";
+
+export default function Header() {
+  const [openBasic, setOpenBasic] = useState(false);
+  const navigate = useNavigate();
+
+  return (
+    <MDBNavbar expand="lg" light bgColor="light navColor">
+      <MDBContainer fluid>
+        <MDBNavbarBrand  onClick={()=>{navigate("/")}}>
+          
+          
+          
+          
+          <img src={"https://res.cloudinary.com/dhgpwshhe/image/upload/v1705318260/Amal_s_Fashion_logo_zizhrt.png"} height={"43"} width={"55"}alt="Logo" role="button"/>
+
+          
+          
+          </MDBNavbarBrand>
+
+        <MDBNavbarToggler
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+          onClick={() => setOpenBasic(!openBasic)}
+        >
+          <MDBIcon icon="bars" fas />
+        </MDBNavbarToggler>
+
+        <MDBCollapse navbar open={openBasic}>
+          <MDBNavbarNav className="mr-auto mb-2 mb-lg-0 gap-5">
+            <MDBNavbarItem>
+              <MDBNavbarLink active aria-current="page" href="http://localhost:3000/Women's%20Clothing">
+              Women's Clothes
+              </MDBNavbarLink>
+            </MDBNavbarItem>
+            <MDBNavbarItem>
+              <MDBNavbarLink href="http://localhost:3000/Accessories">Accessories</MDBNavbarLink>
+            </MDBNavbarItem>
+
+            <MDBNavbarItem>
+              <MDBDropdown>
+                <MDBDropdownToggle tag="a" className="nav-link" role="button">
+                  Filter
+                </MDBDropdownToggle>
+                <MDBDropdownMenu>
+                  <MDBDropdownItem link>Action</MDBDropdownItem>
+                  <MDBDropdownItem link>Another action</MDBDropdownItem>
+                  <MDBDropdownItem link>Something else here</MDBDropdownItem>
+                </MDBDropdownMenu>
+              </MDBDropdown>
+            </MDBNavbarItem>
+          </MDBNavbarNav>
+
+          <form className="d-flex input-group">
+            <input
+              type="search"
+              className="form-control"
+              placeholder="Search"
+              aria-label="Search"
+            />
+            <MDBBtn color="dark">Search</MDBBtn>
+            <MDBIcon fas icon="user" className="mx-3 h3" role="button" onClick={()=>navigate("/login")} />
+            <MDBIcon fas icon="heart" className="mx-3 h3" />
+            <MDBIcon fas icon="shopping-cart" className="mx-3 h3" role="button" onClick={()=>navigate("/cart")}/>
+          </form>
+        </MDBCollapse>
+      </MDBContainer>
+    </MDBNavbar>
+  );
+}

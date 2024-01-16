@@ -3,7 +3,6 @@ const bcrypt = require("bcrypt")
 const userSchema = new mongoose.Schema({
     firstName: { type: String },
     lastName: { type: String },
-    age:{type:Number},
     email: {type:String,required: true, unique:true},
     password:{type:String, required:true},
     role: {type: mongoose.Schema.Types.ObjectId, ref: "Role"}

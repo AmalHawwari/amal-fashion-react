@@ -5,14 +5,13 @@ const jwt = require("jsonwebtoken");
 
 // Function to register a new user
 const register = async (req, res) => {
-  const { firstName, lastName, age, email, password } = req.body;
+  const { firstName, lastName, email, password } = req.body;
 
   try {
     // Create a new user
     const user = new userModel({
       firstName,
       lastName,
-      age,
       email,
       password,
       role: "6596f1378cb980fcfbf7bf9f",

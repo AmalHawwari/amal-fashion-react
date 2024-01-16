@@ -2,46 +2,51 @@ const cartModel = require("../models/carts");
 
 // Function to add items to the cart without replacing the existing data
 const addToCart = (req, res) => {
-  const { user, products } = req.body;
-  console.log("User ID in Request Body:", user);
+  const user_id = req.token.userId;
+  const { product } = req.body;
+  const quantity = 1;
 
   // Find the cart by user ID
   cartModel
-    .findOne({ user })
-    .populate("products.product")
-    .exec()
+    .findOne({ user: user_id })
     .then((cartData) => {
-      if (!cartData) {
-        // If no cart exists, create a new one with the provided products
-        const newCart = new cartModel({ user, products });
-        return newCart.save();
-      }
+      // Find the existing product in the cart
+      const existingProduct = cartData.products.find(
+        (item) => item.product.toString() === product.toString()
+      );
 
-      // Iterate through the new products
-      products.forEach((newProduct) => {
-        // Find the existing product in the cart
-        const existingProduct = cartData.products.find(
-          (item) =>
-            item.product._id.toString() === newProduct.product.toString()
+      if (!existingProduct) {
+        // If the product is not in the cart, add it
+        return cartModel.findOneAndUpdate(
+          { user: user_id },
+          {
+            $push: {
+              products: {
+                product,
+                quantity,
+              },
+            },
+          },
+          { new: true }
         );
-        if (!existingProduct) {
-          // If the product is not in the cart, add it
-          cartData.products.push(newProduct);
-        } else {
-          // If the product is in the cart, update its quantity
-          existingProduct.quantity += newProduct.quantity;
-        }
-      });
-
-      // Save the updated cart
-      return cartData.save();
+      } else {
+        // If the product is in the cart, show a message that it's already added
+        res.status(200).json({
+          success: true,
+          message: "Product is already in the cart",
+          cart: cartData,
+        });
+        return null; 
+      }
     })
     .then((result) => {
-      res.status(200).json({
-        success: true,
-        message: `Item(s) added successfully to the cart`,
-        cart: result,
-      });
+      if (result) {
+        res.status(200).json({
+          success: true,
+          message: "Item added successfully to the cart",
+          cart: result,
+        });
+      }
     })
     .catch((err) => {
       res.status(500).json({
@@ -54,7 +59,7 @@ const addToCart = (req, res) => {
 
 // Function to get the cart by user ID
 const getCartByUserId = (req, res) => {
-  const userId = req.params.id;
+  const userId = req.token.userId;
 
   cartModel
     .findOne({ user: userId })
@@ -85,43 +90,96 @@ const getCartByUserId = (req, res) => {
 
 // this function to delete items from cart by its id
 const removeItemFromCart = (req, res) => {
-  // getting data from request body and params
-  const {user, productId} = req.params;
+  const user = req.token.userId;
+  const { productId } = req.params;
   cartModel
-    .findOne({user})
+    .findOne({ user })
     .populate("products.product")
     .exec()
     .then((cartData) => {
       // Find the index of the product to be removed
-      const indexToRemove = cartData.products.findIndex((item)=>{
+      const indexToRemove = cartData.products.findIndex((item) => {
         return item.product._id == productId;
-      }) 
+      });
       if (indexToRemove === -1) {
         return res.status(404).json({
           success: false,
-          message: `Product with ID ${productId} not found in user's cart`
-          });
+          message: `Product with ID ${productId} not found in user's cart`,
+        });
       }
       // Remove the item from products array using the index
       cartData.products.splice(indexToRemove, 1);
-      cartData.save().then((result)=>{
+      cartData
+        .save()
+        .then((result) => {
+          res.status(200).json({
+            success: true,
+            message: "Product has been removed from your cart",
+            cart: result,
+          });
+        })
+        .catch((err) => {
+          res.status(500).json({
+            success: false,
+            message: "Server Error",
+            err: err.message,
+          });
+        });
+    });
+};
+// this function to change the quantity for each item
+const updateQuantityInCart = (req, res) => {
+  const user = req.token.userId;
+  const { productId } = req.params;
+  const { newQuantity } = req.body;
+  console.log("ProductId", productId);
+  console.log("productQ", newQuantity);
+  // find the cart by userId
+  cartModel
+    .findOne({ user })
+    .populate("products.product")
+    .exec()
+    .then((cartData) => {
+      const productToUpdate = cartData.products.find((item) => {
+        return item.product._id.toString() === productId;
+      });
+      if (!productToUpdate) {
+        return res.status(404).json({
+          success: false,
+          message: `The product with ID ${productId} is not found in your cart`,
+        });
+      }
+      if (newQuantity === 0) {
+        // if the new quantity is zero, remove the item from the cart
+        cartData.products = cartData.products.filter(
+          (item) => item !== productToUpdate
+        );
+      } else {
+        // update the quantity of the product
+        productToUpdate.quantity = newQuantity;
+      }
+      //save the updated cart.
+      return cartData.save();
+    })
+    .then((result) => {
       res.status(200).json({
         success: true,
-        message: "Product has been removed from your cart",
-        cart: result
+        message: `Quantity updated successfully in the cart`,
+        cart: result,
       });
     })
     .catch((err) => {
       res.status(500).json({
         success: false,
-        message: "Server Error",
-        err: err.message,
+        message: `Something went wrong, please try again.`,
+        Error: err.message,
       });
     });
-})}
+};
 
 module.exports = {
   addToCart,
   getCartByUserId,
   removeItemFromCart,
+  updateQuantityInCart,
 };
