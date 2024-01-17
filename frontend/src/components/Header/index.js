@@ -29,13 +29,13 @@ export default function Header() {
   const navigate = useNavigate();
   // const [isLoggedIn, setIsLoggedIn] = useState(localStorage.getItem("isLoggedIn"));
 
-  const { setName } = useContext(userContext);
-  const logOut = () =>{
+  const { setName, setSortBy } = useContext(userContext);
+  const logOut = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("isLoggedIn");
-    navigate("/login")
+    navigate("/login");
     // setIsLoggedIn(false);
-  }
+  };
 
   return (
     <MDBNavbar expand="lg" light bgColor="light navColor">
@@ -88,9 +88,38 @@ export default function Header() {
                   Filter
                 </MDBDropdownToggle>
                 <MDBDropdownMenu>
-                  <MDBDropdownItem link>Action</MDBDropdownItem>
-                  <MDBDropdownItem link>Another action</MDBDropdownItem>
-                  <MDBDropdownItem link>Something else here</MDBDropdownItem>
+                  <MDBDropdownItem
+                    link
+                    onClick={() => {
+                      setSortBy("nameAsc");
+                    }}
+                  >
+                    Collection From A - Z
+                  </MDBDropdownItem>
+                  <MDBDropdownItem
+                    link
+                    onClick={() => {
+                      setSortBy("nameDesc");
+                    }}
+                  >
+                    Collection From Z - A
+                  </MDBDropdownItem>
+                  <MDBDropdownItem
+                    link
+                    onClick={() => {
+                      setSortBy("priceHighToLow");
+                    }}
+                  >
+                    Price From High To Low
+                  </MDBDropdownItem>
+                  <MDBDropdownItem
+                    link
+                    onClick={() => {
+                      setSortBy("priceLowToHigh");
+                    }}
+                  >
+                    Price From Low To High
+                  </MDBDropdownItem>
                 </MDBDropdownMenu>
               </MDBDropdown>
             </MDBNavbarItem>
@@ -115,11 +144,16 @@ export default function Header() {
             >
               Search
             </MDBBtn>
-            
+
             {localStorage.getItem("isLoggedIn") ? (
-              <FontAwesomeIcon icon={faDoorOpen} className="mx-3 h3" title="Logout" onClick={()=>{
-                logOut();
-              }}/>
+              <FontAwesomeIcon
+                icon={faDoorOpen}
+                className="mx-3 h3"
+                title="Logout"
+                onClick={() => {
+                  logOut();
+                }}
+              />
             ) : (
               <MDBIcon
                 fas
@@ -130,7 +164,7 @@ export default function Header() {
                 onClick={() => navigate("/login")}
               />
             )}
-            <MDBIcon fas icon="heart" className="mx-3 h3" title="Favorite"/>
+            <MDBIcon fas icon="heart" className="mx-3 h3" title="Favorite" />
             <MDBIcon
               fas
               icon="shopping-cart"
