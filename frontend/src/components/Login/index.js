@@ -33,7 +33,7 @@ function Login() {
         localStorage.setItem("token", token);
         localStorage.setItem("isLoggedIn", true);
         // setIsLoggedIn(true);
-        navigate("/cart")
+        navigate("/");
       })
       .catch((err) => {
         console.log(err);

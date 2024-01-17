@@ -126,6 +126,38 @@ const searchItems = (req, res) => {
       });
     });
 };
+// / Function to filter items based on different criteria
+const filterItems = (req, res) => {
+  const {sortBy} = req.params
+  const sortCriteria = {};
+  if (sortBy === 'nameAsc') {
+    sortCriteria.name = 1;
+  } else if (sortBy === 'nameDesc') {
+    sortCriteria.name = -1;
+  } else if (sortBy === 'priceHighToLow') {
+    sortCriteria.price = -1;
+  } else if (sortBy === 'priceLowToHigh') {
+    sortCriteria.price = 1;
+  }
+
+  productModel.find()
+  .sort(sortCriteria)
+  .then((data) => {
+    res.status(200).json({
+      success: true,
+      message:`items retreived successfully`,
+      data: data,
+      });
+      })
+      .catch((error) =>{
+        res.status(500).json({
+          success:false,
+          message:"Error in retrieving the items" ,
+          error : error
+          })
+        })}
+
+
 
 module.exports = {
   addProduct,
@@ -133,4 +165,5 @@ module.exports = {
   deleteProductById,
   getProductsbyCategory,
   searchItems,
+  filterItems
 };

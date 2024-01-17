@@ -50,7 +50,7 @@ export default function Header() {
               "https://res.cloudinary.com/dhgpwshhe/image/upload/v1705318260/Amal_s_Fashion_logo_zizhrt.png"
             }
             height={"43"}
-            width={"55"}
+            width={"50"}
             alt="Logo"
             role="button"
           />

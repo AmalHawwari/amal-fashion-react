@@ -8,7 +8,7 @@ import axios from "axios";
 import Header from "../Header";
 
 export const ProductInfo = () => {
-  const { currentProduct, token, isLoggedIn } = useContext(userContext);
+  const { currentProduct, token } = useContext(userContext);
   const navigate = useNavigate();
 
   if (!currentProduct) {
@@ -20,16 +20,15 @@ export const ProductInfo = () => {
   return (
     <>
       <Header />
-      <Container className="bg-white text-center py-5 mt-5 col-lg-8">
-        <div>ProductInfo</div>
+      <Container className="bg-white text-center py-3 mt-5 col-lg-8">
         <Row>
-          <Col lg={8}>
+          <Col lg={7}>
             <div className="left-images">
-              <Image src={image} alt={name} fluid />
+              <Image src={image} alt={name} fluid width={"70%"} height={"50%"}/>
             </div>
           </Col>
-          <Col lg={4}>
-            <div className="right-content">
+          <Col lg={4} className="mt-5" style={{"fontSize":"1.2rem"}}>
+            <div className="right-content mt-5 mr-9">
               <h4>{name}</h4>
               <span className="price">$ {price}</span>
               <p>{description}</p>
@@ -39,9 +38,10 @@ export const ProductInfo = () => {
                 <div className="main-border-button">
                   <Button
                     variant="primary"
+                    className="mt-3"
                     onClick={() => {
                       console.log("Add to cart clicked", product);
-                      isLoggedIn
+                      localStorage.getItem("isLoggedIn")
                         ? axios
                             .put(
                               "http://localhost:5000/carts",

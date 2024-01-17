@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import {
   MDBBtn,
@@ -20,6 +21,7 @@ function Register() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState(null);
   const [error, setError] = useState(null);
+  const navigate = useNavigate()
 
   const handleSubmit = () => {
     let newUser = {
@@ -33,6 +35,7 @@ function Register() {
       .post(`http://localhost:5000/users/register`, newUser)
       .then((result) => {
         setMessage(result.data.message);
+        navigate("/login")
       })
       .catch((err) => {
         console.log(err);
@@ -48,16 +51,13 @@ function Register() {
           md="6"
           className="text-center text-md-start d-flex flex-column justify-content-center"
         >
-          <h1 className="my-5 display-3 fw-bold ls-tight px-3">
-            The best offer <br />
-            <span className="bold">for your business</span>
-          </h1>
+          <h5 className="my-5 display-3 fw-bold ls-tight px-3">
+          Elevate Your Style <br />
+            <span className="bold"> with Timeless Elegance</span>
+          </h5>
 
           <p className="px-3" style={{ color: "hsl(217, 10%, 50.8%)" }}>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet,
-            itaque accusantium odio, soluta, corrupti aliquam quibusdam tempora
-            at cupiditate quis eum maiores libero veritatis? Dicta facilis sint
-            aliquid ipsum atque?
+          Indulge in exclusive offers for your fashion journey. Explore chic styles and trendy collections. Elevate your wardrobe with our latest fashion trends. Shop now for the best in women's fashion.
           </p>
         </MDBCol>
 

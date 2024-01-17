@@ -43,7 +43,7 @@ const {name, setCurrentProduct} = useContext(userContext)
                 >
                   <Card className="w-100 my-2 shadow-2-strong">
                     <Card.Img
-                      src="https://bootstrap-ecommerce.com/bootstrap5-ecommerce/images/items/1.webp"
+                      src={product.image}
                       className="card-img-top"
                       style={{ aspectRatio: "1 / 1" }}
                     />

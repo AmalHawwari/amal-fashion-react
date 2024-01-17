@@ -38,27 +38,27 @@ export default function Home() {
         showIndicators
         fade
         touch={false}
-        className="px-5"
+        className="px-5 mk-5"
       >
         <MDBCarouselItem itemId={1}>
           <img
-            src="https://mdbootstrap.com/img/new/slides/041.jpg"
+            src="https://res.cloudinary.com/dhgpwshhe/image/upload/v1705442198/Winter_Fashion_Banner_v6pb9a.png"
             height={"500px"}
             className="d-block w-100"
             alt="..."
           />
         </MDBCarouselItem>
+        {/* <MDBCarouselItem itemId={2}>
+          <img
+            src="https://www.buzztribe.news/public/photos/shares/2020/10/10-Winter-Wardrobe-Essentials-Building-a-Capsule-Closet-for-Winter-.jpg"
+            height={"500px"}
+            className="d-block w-100"
+            alt="..."
+          />
+        </MDBCarouselItem> */}
         <MDBCarouselItem itemId={2}>
           <img
-            src="https://mdbootstrap.com/img/new/slides/042.jpg"
-            height={"500px"}
-            className="d-block w-100"
-            alt="..."
-          />
-        </MDBCarouselItem>
-        <MDBCarouselItem itemId={3}>
-          <img
-            src="https://mdbootstrap.com/img/new/slides/043.jpg"
+            src="https://imgeng.jagran.com/images/2024/jan/cover%20img%20(1200675%20(16)1704863998473.jpg"
             height={"500px"}
             className="d-block w-100"
             alt="..."
@@ -77,7 +77,7 @@ export default function Home() {
               <div key={product._id} className="col-lg-3 col-md-6 col-sm-6 d-flex">
                 <Card className="w-100 my-2 shadow-2-strong">
                   <Card.Img
-                    src="https://bootstrap-ecommerce.com/bootstrap5-ecommerce/images/items/1.webp"
+                    src={product.image}
                     className="card-img-top"
                     style={{ aspectRatio: "1 / 1" }}
                   />
@@ -197,7 +197,7 @@ export default function Home() {
               <div key={product._id} className="col-lg-3 col-md-6 col-sm-6 d-flex">
                 <Card className="w-100 my-2 shadow-2-strong">
                   <Card.Img
-                    src="https://bootstrap-ecommerce.com/bootstrap5-ecommerce/images/items/1.webp"
+                    src={product.image}
                     className="card-img-top"
                     style={{ aspectRatio: "1 / 1" }}
                   />
