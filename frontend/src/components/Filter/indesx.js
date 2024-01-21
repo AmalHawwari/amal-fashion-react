@@ -5,20 +5,22 @@ import Header from "../Header";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import { userContext } from "../../App";
+import Footer from "../Footer";
+import { Spinner } from "react-bootstrap";
 
 
 export const Filter = () => {
-//   const { sortBy } = useParams();
+  const { sortBy } = useParams();
   const [sortedData, setSortedData] = useState([]);
-  const { currentProduct, setCurrentProduct, sortBy } = useContext(userContext);
+  const { currentProduct, setCurrentProduct } = useContext(userContext);
   const navigate = useNavigate()
-  // Get data for the selected category when component mounts.
+  // Get data for the selected filtered items when component mounts.
   useEffect(() => {
     axios
       .get(`http://localhost:5000/products/sort/${sortBy}`)
       .then((response) => {
-        console.log("sorted Data", response.data);
-        setSortedData(response.data.products);
+        console.log("sorted Data", response.data.data);
+        setSortedData(response.data.data);
       })
       .catch((err) => {
         console.error("Error getting sorted products", err);
@@ -30,14 +32,13 @@ export const Filter = () => {
       <Header />
       <section>
         <div className="container my-5">
-          <header className="mb-4">
-            <h3 className="">{sortBy}</h3>
-          </header>
+          
           <div className="row">
-            {sortedData[0] == null ? (
-              <h3 className="">There is no sorted Items {category}</h3>
+            {console.log(sortedData)}
+            {sortedData.length === 0 ? (
+              <Spinner animation="border" className="m-auto lg" />
             ) : (
-              categoryData.map((product) => (
+              sortedData.map((product) => (
                 <div
                   key={product._id}
                   className="col-lg-3 col-md-6 col-sm-6 d-flex"
@@ -76,6 +77,7 @@ export const Filter = () => {
           </div>
         </div>
       </section>
+      <Footer/>
     </div>
   );
 };

@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { userContext } from "../../App";
 import Login from "../Login";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDoorOpen } from "@fortawesome/free-solid-svg-icons"; // Change to the appropriate logout icon
+import { faDoorOpen } from "@fortawesome/free-solid-svg-icons";
+import Swal from "sweetalert2";
 
 import {
   MDBContainer,
@@ -29,12 +30,34 @@ export default function Header() {
   const navigate = useNavigate();
   // const [isLoggedIn, setIsLoggedIn] = useState(localStorage.getItem("isLoggedIn"));
 
-  const { setName, setSortBy } = useContext(userContext);
+  const { setName, setSortBy, sortBy } = useContext(userContext);
   const logOut = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("isLoggedIn");
     navigate("/login");
     // setIsLoggedIn(false);
+    let timerInterval;
+    Swal.fire({
+      title: "Logging Out!",
+      html: "You are logging out",
+      timer:1500,
+      timerProgressBar: true,
+      didOpen: () => {
+        Swal.showLoading();
+        // const timer = Swal.getPopup().querySelector("b");
+        timerInterval = setInterval(() => {
+          // timer.textContent = `${Swal.getTimerLeft()}`;
+        }, 1000);
+      },
+      willClose: () => {
+        clearInterval(timerInterval);
+      },
+    }).then((result) => {
+      /* Read more about handling dismissals below */
+      if (result.dismiss === Swal.DismissReason.timer) {
+        console.log("I was closed by the timer");
+      }
+    });
   };
 
   return (
@@ -90,6 +113,7 @@ export default function Header() {
                 <MDBDropdownMenu>
                   <MDBDropdownItem
                     link
+                    href="http://localhost:3000/products/sort/nameAsc"
                     onClick={() => {
                       setSortBy("nameAsc");
                     }}
@@ -98,6 +122,7 @@ export default function Header() {
                   </MDBDropdownItem>
                   <MDBDropdownItem
                     link
+                    href="http://localhost:3000/products/sort/nameDesc"
                     onClick={() => {
                       setSortBy("nameDesc");
                     }}
@@ -106,6 +131,7 @@ export default function Header() {
                   </MDBDropdownItem>
                   <MDBDropdownItem
                     link
+                    href="http://localhost:3000/products/sort/priceHighToLow"
                     onClick={() => {
                       setSortBy("priceHighToLow");
                     }}
@@ -114,6 +140,7 @@ export default function Header() {
                   </MDBDropdownItem>
                   <MDBDropdownItem
                     link
+                    href="http://localhost:3000/products/sort/priceLowToHigh"
                     onClick={() => {
                       setSortBy("priceLowToHigh");
                     }}
@@ -171,7 +198,11 @@ export default function Header() {
               className="mx-3 h3"
               role="button"
               title="Cart"
-              onClick={() => navigate("/cart")}
+              onClick={() => {
+                localStorage.getItem("isLoggedIn")
+                  ? navigate("/cart")
+                  : navigate("/login");
+              }}
             />
           </form>
         </MDBCollapse>

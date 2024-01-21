@@ -14,6 +14,7 @@ import Cart from "./components/cart";
 import { Category } from "./components/Category";
 import { Search } from "./components/Search";
 import { Filter } from "./components/Filter/indesx";
+import { Checkout } from "./components/Checkout";
 
 export const userContext = createContext();
 
@@ -42,6 +43,7 @@ function App() {
           <Route path= "/:category" element={<Category/>}></Route>
           <Route path="products/search" element={<Search/>}/>
           <Route path="products/sort/:sortBy" element={<Filter/>}/>
+          <Route path="/checkout" element={<Checkout/>}/>
         </Routes>
       </userContext.Provider>
     </div>

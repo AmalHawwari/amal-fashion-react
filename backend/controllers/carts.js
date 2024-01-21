@@ -176,10 +176,36 @@ const updateQuantityInCart = (req, res) => {
       });
     });
 };
+//this function to remove cart
+const removeCart = (req, res)=>{
+  const user = req.token.userId;
+  // console.log(user,"user");
+cartModel
+.findOneAndUpdate({user}, {products: []} , {new: true})
+.exec()
+.then((result)=>{
+
+  res.status(200).json({
+    success :true ,
+    message: "tems removed successfully",
+    result: result
+    })   
+})
+.catch((err)=>{
+  res.status(500).json({
+    sucess:false ,
+    message:"Error occured while removing items" ,
+    error:err
+  })
+})
+
+
+}
 
 module.exports = {
   addToCart,
   getCartByUserId,
   removeItemFromCart,
   updateQuantityInCart,
+  removeCart
 };

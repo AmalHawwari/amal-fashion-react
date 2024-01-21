@@ -5,13 +5,13 @@ import Header from "../Header";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import { userContext } from "../../App";
-
+import Footer from "../Footer";
 
 export const Category = () => {
   const { category } = useParams();
   const [categoryData, setCategoryData] = useState([]);
   const { currentProduct, setCurrentProduct } = useContext(userContext);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   // Get data for the selected category when component mounts.
   useEffect(() => {
     axios
@@ -34,48 +34,45 @@ export const Category = () => {
             <h3 className="">{category}</h3>
           </header>
           <div className="row">
-            {categoryData[0] == null ? (
-              <h3 className="">There is no category named {category}</h3>
-            ) : (
-              categoryData.map((product) => (
-                <div
-                  key={product._id}
-                  className="col-lg-3 col-md-6 col-sm-6 d-flex"
-                >
-                  <Card className="w-100 my-2 shadow-2-strong">
-                    <Card.Img
-                      src={product.image}
-                      className="card-img-top"
-                      style={{ aspectRatio: "1 / 1" }}
-                    />
-                    <Card.Body className="d-flex flex-column">
-                      <h5 className="card-title">{product.name}</h5>
-                      <p className="card-text">${product.price}</p>
-                      <div className="card-footer d-flex align-items-end pt-3 px-0 pb-0 mt-auto">
-                        <Button
-                          className="btn btn-primary shadow-0 me-1"
-                          onClick={() => {
-                            setCurrentProduct(product);
-                            navigate("/productInfo");
-                          }}
-                        >
-                          Add to cart
-                        </Button>
-                        <Button
-                          href="#!"
-                          className="btn btn-light border px-2 pt-2 icon-hover"
-                        >
-                          <i className="fas fa-heart fa-lg text-secondary px-1"></i>
-                        </Button>
-                      </div>
-                    </Card.Body>
-                  </Card>
-                </div>
-              ))
-            )}
+            {categoryData.map((product) => (
+              <div
+                key={product._id}
+                className="col-lg-3 col-md-6 col-sm-6 d-flex"
+              >
+                <Card className="w-100 my-2 shadow-2-strong">
+                  <Card.Img
+                    src={product.image}
+                    className="card-img-top"
+                    style={{ aspectRatio: "1 / 1" }}
+                  />
+                  <Card.Body className="d-flex flex-column">
+                    <h5 className="card-title">{product.name}</h5>
+                    <p className="card-text">${product.price}</p>
+                    <div className="card-footer d-flex align-items-end pt-3 px-0 pb-0 mt-auto">
+                      <Button
+                        className="btn btn-primary shadow-0 me-1"
+                        onClick={() => {
+                          setCurrentProduct(product);
+                          navigate("/productInfo");
+                        }}
+                      >
+                        Add to cart
+                      </Button>
+                      <Button
+                        href="#!"
+                        className="btn btn-light border px-2 pt-2 icon-hover"
+                      >
+                        <i className="fas fa-heart fa-lg text-secondary px-1"></i>
+                      </Button>
+                    </div>
+                  </Card.Body>
+                </Card>
+              </div>
+            ))}
           </div>
         </div>
       </section>
+      <Footer />
     </div>
   );
 };

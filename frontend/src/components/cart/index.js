@@ -17,6 +17,7 @@ import {
 import Header from "../Header";
 //import App.css
 import "./style.css";
+import Footer from "../Footer";
 
 export default function Cart() {
   const [cart, setCart] = useState([]);
@@ -91,7 +92,7 @@ export default function Cart() {
   return (
     <>
       <Header />
-      {localStorage.getItem("isLoggedIn") ? (
+      {localStorage.getItem("isLoggedIn") || false ? (
         <section className="h-100" style={{ backgroundColor: "#FDEFEB" }}>
           <MDBContainer className="py-5 h-100">
             <MDBRow className="justify-content-center align-items-center h-100">
@@ -208,7 +209,7 @@ export default function Cart() {
                       onChange={(e) => setDiscountCode(e.target.value)}
                     />
                     <MDBBtn
-                      className="ms-3"
+                      className="ms-3 col-2"
                       color="warning"
                       outline
                       size="lg"
@@ -245,7 +246,9 @@ export default function Cart() {
                     >
                       Continue shopping
                     </MDBBtn>
-                    <MDBBtn size="lg">GO TO CHECKOUT</MDBBtn>
+                    <MDBBtn size="lg" onClick={()=>{
+                      navigate("/checkout")
+                    }}>GO TO CHECKOUT</MDBBtn>
                   </MDBCardBody>
                 </MDBCard>
               </MDBCol>
@@ -255,6 +258,7 @@ export default function Cart() {
       ) : (
         navigate("/login")
       )}
+      <Footer/>
     </>
   );
 }

@@ -7,6 +7,7 @@ import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import { ProductInfo } from "../productInfo";
 import { useNavigate } from "react-router-dom";
+import Footer from "../Footer";
 
 export default function Home() {
   const { products, setProducts, currentProduct, setCurrentProduct } =
@@ -73,8 +74,8 @@ export default function Home() {
           </header>
 
           <div className="row">
-            {products.slice(-8).map((product) => (
-              <div key={product._id} className="col-lg-3 col-md-6 col-sm-6 d-flex">
+            {products.slice(-6).map((product) => (
+              <div key={product._id} className="col-lg-2 col-md-6 col-sm-6 d-flex">
                 <Card className="w-100 my-2 shadow-2-strong">
                   <Card.Img
                     src={product.image}
@@ -85,7 +86,7 @@ export default function Home() {
                     <h5 className="card-title">{product.name}</h5>
                     <p className="card-text">${product.price}</p>
                     <div className="card-footer d-flex align-items-end pt-3 px-0 pb-0 mt-auto">
-                      <Button className="btn btn-primary shadow-0 me-1" onClick={() => {
+                      <Button style={{"padding": "9px"}} className="btn btn-primary shadow-0 me-1" onClick={() => {
                         setCurrentProduct(product);
                         navigate("/productInfo");
                       }}>
@@ -225,6 +226,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+     <Footer/>
     </>
   );
 }
