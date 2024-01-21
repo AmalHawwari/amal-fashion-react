@@ -1,6 +1,6 @@
 <p align="center">
-<a href="https://res.cloudinary.com/dhgpwshhe/image/upload/v1705318260/Amal_s_Fashion_logo_zizhrt.png" target="_blank" rel="noopener noreferrer">
- <img width="400px" height="100px" src="https://www.meraki-academy.org/assets/img/logov02.svg" alt="Project logo">
+<a href="https://www.meraki-academy.org" target="_blank" rel="noopener noreferrer">
+ <img width="400px" height="100px" src="https://res.cloudinary.com/dhgpwshhe/image/upload/v1705318260/Amal_s_Fashion_logo_zizhrt.png" alt="Project logo">
  </a>
 </p>
 
